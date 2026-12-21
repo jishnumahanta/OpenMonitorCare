@@ -217,18 +217,26 @@ struct DisplayControllerTests {
 
     @Test("A simulated slider drag sends far fewer writes than ticks and ends on the last value")
     func drag() async throws {
-        let fake = FakeMonitor(writeDelay: .milliseconds(40))
+        let writeDelay = Duration.milliseconds(40)
+        let fake = FakeMonitor(writeDelay: writeDelay)
         let display = DisplayController(monitor: fake)
         await display.probe()
+        let clock = ContinuousClock()
+        let start = clock.now
         for v in stride(from: 57, through: 20, by: -1) {
             display.set(.brightness, to: v)
             #expect(display.value(.brightness) == v)       // UI follows the thumb immediately
             try await Task.sleep(for: .milliseconds(5))
         }
         await display.waitUntilIdle()
+        let elapsed = clock.now - start
         #expect(fake.stored(.brightness) == 20)
         #expect(display.value(.brightness) == 20)
-        #expect(display.writeCount(.brightness) < 15)     // 38 ticks
+        // Writes never queue up: one on the bus, the latest value waiting. So no more writes than fit in the time the
+        // drag took, however slow the machine's sleeps are, and far fewer than the 38 ticks.
+        let fits = Int(elapsed / writeDelay) + 2
+        #expect(display.writeCount(.brightness) <= fits)
+        #expect(display.writeCount(.brightness) < 38)
         #expect(display.note == nil)
     }
 
