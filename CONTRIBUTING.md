@@ -19,12 +19,13 @@ openmonitorcare caps -d <number from list>
 openmonitorcare status -d <number from list>
 ```
 
-(See the README for how to put `openmonitorcare` on your PATH.) Leave out the serial number if you'd rather not share
-it; `list` prints it, the rest doesn't need it.
+(See the README for how to put `openmonitorcare` on your PATH.) The last part of each ID in `list` is the monitor's
+serial number; replace it with `XXXX` if you'd rather not share it.
 
 ## Build and test
 
-You need an Apple silicon Mac with Xcode 16 or later.
+You need an Apple silicon Mac with Xcode 16 or later (Swift 6). CI builds with the default Xcode on GitHub's
+`macos-26` runners.
 
 ```bash
 swift test

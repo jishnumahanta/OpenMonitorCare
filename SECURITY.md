@@ -10,8 +10,8 @@ Please don't open a public issue for a security problem. Report it privately thr
 **[Report a vulnerability](https://github.com/jishnumahanta/OpenMonitorCare/security/advisories/new)**
 (the repository's Security tab › Report a vulnerability).
 
-Include what you found, how to reproduce it, and what an attacker could do with it. You'll get a reply within a week.
-Once a fix is released, the advisory is published with credit to you, unless you'd rather stay anonymous.
+Include what you found, how to reproduce it, and what an attacker could do with it. Reports are answered as soon as
+possible. Once a fix is released, the advisory is published with credit to you, unless you'd rather stay anonymous.
 
 ## What matters most
 
