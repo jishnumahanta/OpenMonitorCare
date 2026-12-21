@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" width="512" height="512" role="img" aria-label="OpenMonitorCare">
+  <defs>
+    <linearGradient id="amber" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="104">
+      <stop offset="0" stop-color="#FFC24B"/>
+      <stop offset="1" stop-color="#F2701E"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="0" y2="57">
+      <stop offset="0" stop-color="#FFB43F"/>
+      <stop offset="1" stop-color="#F2701E"/>
+    </linearGradient>
+  </defs>
+  <rect width="104" height="104" rx="23.4" fill="url(#amber)"/>
+  <rect x="18" y="24" width="68" height="44" rx="10" fill="#fff"/>
+  <path d="M38 57a14 14 0 0 1 28 0z" fill="url(#sun)"/>
+  <rect x="30" y="59.5" width="44" height="3.6" rx="1.8" fill="#F2701E"/>
+  <rect x="38" y="75" width="28" height="5.5" rx="2.75" fill="#fff"/>
+</svg>

@@ -1,0 +1,54 @@
+name: Monitor report
+description: Tell us how OpenMonitorCare does with your monitor, so it can get a profile.
+labels: [monitor]
+title: "Monitor report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports like this are how new monitors get support. The command-line tool is inside the app; the README's
+        "Command-line tool" section shows how to put it on your PATH.
+  - type: input
+    id: model
+    attributes:
+      label: Monitor brand and model
+      placeholder: "BenQ GW2790"
+    validations:
+      required: true
+  - type: input
+    id: connection
+    attributes:
+      label: How it's connected
+      placeholder: "USB-C to DisplayPort cable, straight to the Mac"
+    validations:
+      required: true
+  - type: textarea
+    id: list
+    attributes:
+      label: Output of `openmonitorcare list`
+      description: Remove the serial number if you prefer.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: caps
+    attributes:
+      label: Output of `openmonitorcare caps -d <number>`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `openmonitorcare status -d <number>`
+      render: text
+  - type: textarea
+    id: works
+    attributes:
+      label: What works and what doesn't
+      description: Which controls in the panel do what they should? Any picture modes with the wrong name, or missing?
+  - type: input
+    id: version
+    attributes:
+      label: OpenMonitorCare version and macOS version
+      placeholder: "0.3.0, macOS 15.2"

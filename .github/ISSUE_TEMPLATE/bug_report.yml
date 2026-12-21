@@ -1,0 +1,52 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the README's Troubleshooting section first: most "nothing happens" problems
+        are DDC/CI being off in the monitor's menu, or a hub or adapter that blocks it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenMonitorCare version
+      description: Settings › About, or `openmonitorcare --version`.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: "Mac mini M4, macOS 15.2"
+    validations:
+      required: true
+  - type: textarea
+    id: monitors
+    attributes:
+      label: Monitors and how they're connected
+      description: Model of each monitor, and the cable, hub, dock or adapter between it and the Mac.
+      placeholder: |
+        BenQ GW2491P, HDMI cable straight to the Mac
+        Dell U2723QE, through a USB-C hub
+    validations:
+      required: true
+  - type: textarea
+    id: list
+    attributes:
+      label: Output of `openmonitorcare list`
+      description: Optional, but it helps a lot. Remove the serial numbers if you prefer.
+      render: text
+  - type: textarea
+    id: other
+    attributes:
+      label: Other monitor apps running
+      description: MonitorControl, BetterDisplay, Lunar, Eye-CareU, f.lux…
